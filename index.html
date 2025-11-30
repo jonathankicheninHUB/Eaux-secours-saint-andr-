@@ -3,33 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saint-André : L'Eau Sacrifiée - Analyse de la Crise</title>
-    <!-- Tailwind CSS -->
+    <title>Saint-André : L'Eau Sacrifiée - Animation</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
 
     <style>
-        /* Dark Theme Base Colors */
         body {
             font-family: 'Roboto', sans-serif;
-            background-color: #111827; /* Darker than gray-900 */
-            color: #f3f4f6; /* Light text */
+            background-color: #111827;
+            color: #f3f4f6;
+            overflow-x: hidden;
         }
         h1, h2, h3, h4 {
             font-family: 'Montserrat', sans-serif;
         }
 
-        /* Chart Container Styling per requirements */
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Animation Classes */
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animate-slideInLeft {
+            animation: slideInLeft 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animate-slideInRight {
+            animation: slideInRight 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animate-scaleIn {
+            animation: scaleIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animate-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Delay utilities */
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+        .delay-800 { animation-delay: 0.8s; }
+        .delay-900 { animation-delay: 0.9s; }
+        .delay-1000 { animation-delay: 1s; }
+        .delay-1200 { animation-delay: 1.2s; }
+        .delay-1400 { animation-delay: 1.4s; }
+        .delay-1600 { animation-delay: 1.6s; }
+
         .chart-container {
             position: relative;
             width: 100%;
             max-width: 600px;
             margin-left: auto;
             margin-right: auto;
-            height: 300px; /* Base height */
+            height: 300px;
             max-height: 400px;
         }
 
@@ -39,9 +144,8 @@
             }
         }
 
-        /* Custom Card Styling for Dark Theme */
         .infographic-card {
-            background-color: #1f2937; /* Dark gray for cards */
+            background-color: #1f2937;
             border-radius: 0.75rem;
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.15);
             transition: transform 0.3s ease;
@@ -53,46 +157,44 @@
             box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.4);
         }
 
-        /* Print-specific styles: force white background for paper */
-        @media print {
-            body {
-                background-color: #ffffff !important;
-                color: #1f2937 !important;
-                -webkit-print-color-adjust: exact !important;
-                color-adjust: exact !important;
-            }
-            .infographic-card {
-                background-color: #ffffff !important;
-                box-shadow: none !important;
-                border: 1px solid #e5e7eb;
-            }
-            header {
-                box-shadow: none !important;
-            }
+        /* Counter animation */
+        .counter {
+            display: inline-block;
+        }
+
+        /* Timeline animation */
+        .timeline-item {
+            opacity: 0;
+        }
+
+        .timeline-item.active {
+            animation: fadeInUp 0.6s ease-out forwards;
         }
     </style>
-    <!-- Palette Name: Professional Trust/Aqua with Action Accent (Blue, Cyan, Amber, White) - Dark Mode -->
 </head>
 <body class="text-gray-100">
 
     <!-- Header Section -->
     <header class="bg-gradient-to-r from-blue-800 to-gray-900 text-white py-12 px-4 shadow-xl mb-8">
         <div class="max-w-7xl mx-auto text-center">
-            <h1 class="text-4xl md:text-6xl font-black uppercase mb-4 tracking-tighter">SAINT-ANDRÉ : L'EAU SACRIFIÉE</h1>
-            <p class="text-xl md:text-2xl font-light opacity-90 mb-6">Enquête sur les choix politiques qui assèchent la ville</p>
+            <h1 class="text-4xl md:text-6xl font-black uppercase mb-4 tracking-tighter animate-fadeInUp">
+                SAINT-ANDRÉ : L'EAU SACRIFIÉE
+            </h1>
+            <p class="text-xl md:text-2xl font-light opacity-90 mb-6 animate-fadeInUp delay-200">
+                Enquête sur les choix politiques qui assèchent la ville
+            </p>
             <div class="flex flex-wrap justify-center gap-4">
-                <span class="bg-amber-500 text-gray-900 px-4 py-2 rounded-full font-bold shadow-lg">⚠️ Crise Majeure</span>
-                <span class="bg-cyan-500 text-gray-900 px-4 py-2 rounded-full font-bold shadow-lg">📉 58% de Rendement</span>
-                <span class="bg-white text-blue-800 px-4 py-2 rounded-full font-bold shadow-lg">🛑 Blocage Politique</span>
+                <span class="bg-amber-500 text-gray-900 px-4 py-2 rounded-full font-bold shadow-lg animate-scaleIn delay-400">⚠️ Crise Majeure</span>
+                <span class="bg-cyan-500 text-gray-900 px-4 py-2 rounded-full font-bold shadow-lg animate-scaleIn delay-600">📉 58% de Rendement</span>
+                <span class="bg-white text-blue-800 px-4 py-2 rounded-full font-bold shadow-lg animate-scaleIn delay-800">🛑 Blocage Politique</span>
             </div>
         </div>
     </header>
 
-    <!-- Main Content Container -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-12">
 
         <!-- Intro Section -->
-        <section class="bg-gray-800 rounded-xl shadow-md p-8 border-l-8 border-amber-500">
+        <section class="bg-gray-800 rounded-xl shadow-md p-8 border-l-8 border-amber-500 animate-slideInLeft">
             <h2 class="text-3xl font-bold text-white mb-4">L'Origine de la Pénurie</h2>
             <p class="text-lg text-gray-300 leading-relaxed">
                 La ville de Saint-André traverse une crise de l'eau sans précédent. Si la sécheresse est un facteur naturel, l'analyse des documents administratifs (Mairie, CIREST, Préfecture) révèle que la gravité de la situation est <strong>artificiellement aggravée</strong>. Entre refus de réparer les fuites pour préserver l'esthétique des routes et négligences techniques, la gestion municipale est pointée du doigt. Ce dossier visualise les preuves de cette incompétence.
@@ -101,26 +203,26 @@
 
         <!-- DATA SECTION 1: NETWORK EFFICIENCY -->
         <section>
-            <div class="mb-6">
+            <div class="mb-6 animate-fadeInUp">
                 <h2 class="text-3xl font-bold text-white border-b-4 border-blue-500 inline-block pb-2">1. L'Hémorragie du Réseau</h2>
                 <p class="mt-4 text-gray-300">Le Préfet de La Réunion a tiré la sonnette d'alarme le 20 août 2024. Les chiffres sont accablants : le réseau fuit de toutes parts.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Chart 1: The Leak (Doughnut) -->
-                <div class="infographic-card p-6 flex flex-col">
+                <div class="infographic-card p-6 flex flex-col animate-slideInLeft delay-300">
                     <h3 class="text-xl font-bold text-cyan-500 mb-2">Réalité du Réseau (2022)</h3>
                     <p class="text-sm text-gray-400 mb-4">Pour 100 litres d'eau pompés, combien arrivent au robinet ?</p>
                     <div class="chart-container flex-grow">
                         <canvas id="leakChart"></canvas>
                     </div>
-                    <div class="mt-4 p-3 bg-amber-900/30 rounded text-sm text-amber-300 font-medium text-center">
-                        42% de l'eau est perdue dans la nature avant d'atteindre l'habitant.
+                    <div class="mt-4 p-3 bg-amber-900/30 rounded text-sm text-amber-300 font-medium text-center animate-pulse">
+                        <span class="counter" data-target="42">0</span>% de l'eau est perdue dans la nature avant d'atteindre l'habitant.
                     </div>
                 </div>
 
                 <!-- Chart 2: The Trend (Bar) -->
-                <div class="infographic-card p-6 flex flex-col">
+                <div class="infographic-card p-6 flex flex-col animate-slideInRight delay-500">
                     <h3 class="text-xl font-bold text-white mb-2">Dégradation Continue</h3>
                     <p class="text-sm text-gray-400 mb-4">Évolution du rendement vs Objectif Légal (Grenelle 2)</p>
                     <div class="chart-container flex-grow">
@@ -135,15 +237,15 @@
 
         <!-- DATA SECTION 2: PRIORITIES (Roads vs Water) -->
         <section>
-            <div class="mb-6">
+            <div class="mb-6 animate-fadeInUp">
                 <h2 class="text-3xl font-bold text-white border-b-4 border-blue-500 inline-block pb-2">2. "Le Goudron Avant l'Eau"</h2>
                 <p class="mt-4 text-gray-300">L'analyse du courrier du Maire du 18 décembre 2024 révèle une priorité choquante : l'image de la ville prime sur le service vital.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Text Evidence Card -->
-                <div class="infographic-card p-6 col-span-1 lg:col-span-1 bg-gray-900 text-white flex flex-col justify-center">
-                    <h3 class="text-2xl font-bold text-amber-500 mb-4">L'Aveu Écrit</h3>
+                <div class="infographic-card p-6 col-span-1 lg:col-span-1 bg-gray-900 text-white flex flex-col justify-center animate-scaleIn delay-300">
+                    <h3 class="text-2xl font-bold text-amber-500 mb-4 animate-float">L'Aveu Écrit</h3>
                     <div class="italic text-lg mb-6 opacity-90">
                         "Les travaux de requalification... ayant été récemment achevés, toute nouvelle intervention risquerait de nuire à l'image de la Ville."
                     </div>
@@ -153,7 +255,7 @@
                 </div>
 
                 <!-- Chart 3: Decision Radar -->
-                <div class="infographic-card p-6 col-span-1 lg:col-span-2">
+                <div class="infographic-card p-6 col-span-1 lg:col-span-2 animate-slideInRight delay-500">
                     <h3 class="text-xl font-bold text-white mb-2">Matrice de Décision Municipale</h3>
                     <p class="text-sm text-gray-400 mb-4">Analyse des facteurs influençant les arbitrages du Maire</p>
                     <div class="chart-container">
@@ -165,16 +267,16 @@
 
         <!-- DATA SECTION 3: TECHNICAL NEGLIGENCE -->
         <section>
-            <div class="mb-6">
+            <div class="mb-6 animate-fadeInUp">
                 <h2 class="text-3xl font-bold text-white border-b-4 border-blue-500 inline-block pb-2">3. Improvisation & Danger</h2>
                 <p class="mt-4 text-gray-300">Gestion hasardeuse des chantiers (Avenue Île de France) et mépris de la sécurité sanitaire (Amiante).</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Improvisation Card -->
-                <div class="infographic-card p-6">
+                <div class="infographic-card p-6 animate-slideInLeft delay-300">
                     <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 rounded-full bg-amber-900/40 flex items-center justify-center text-amber-300 text-2xl font-bold mr-4">!</div>
+                        <div class="w-12 h-12 rounded-full bg-amber-900/40 flex items-center justify-center text-amber-300 text-2xl font-bold mr-4 animate-pulse">!</div>
                         <h3 class="text-xl font-bold text-white">L'Oubli Impardonnable</h3>
                     </div>
                     <p class="text-gray-300 mb-4">
@@ -183,33 +285,30 @@
                     <div class="bg-gray-700 p-4 rounded-lg">
                         <h4 class="font-bold text-sm uppercase text-gray-400 mb-2">Conséquences :</h4>
                         <ul class="list-disc list-inside text-gray-300 space-y-1">
-                            <li>Délais intenables imposés à la CIREST (Jan 2025).</li>
-                            <li>Risque élevé de malfaçons.</li>
-                            <li>Surcoûts pour le contribuable.</li>
+                            <li class="animate-fadeIn delay-600">Délais intenables imposés à la CIREST (Jan 2025).</li>
+                            <li class="animate-fadeIn delay-800">Risque élevé de malfaçons.</li>
+                            <li class="animate-fadeIn delay-1000">Surcoûts pour le contribuable.</li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Asbestos Timeline Card (Styled HTML) -->
-                <div class="infographic-card p-6 relative">
+                <!-- Asbestos Timeline Card -->
+                <div class="infographic-card p-6 relative animate-slideInRight delay-500">
                     <h3 class="text-xl font-bold text-white mb-6 pl-4">Chronologie du Scandale Amiante</h3>
                     <div class="relative pl-8 border-l-4 border-cyan-500 ml-4 space-y-8">
-                        <!-- Event 1 -->
-                        <div class="relative">
+                        <div class="timeline-item relative">
                             <div class="absolute -left-11 mt-1.5 w-6 h-6 rounded-full bg-slate-500 border-4 border-gray-900"></div>
                             <h4 class="font-bold text-white">Fin 2022</h4>
                             <p class="text-sm text-gray-300">La Mairie reçoit les diagnostics Amiante positifs.</p>
                             <p class="text-xs text-amber-500 font-bold uppercase mt-1">Dissimulation</p>
                         </div>
-                        <!-- Event 2 -->
-                        <div class="relative">
+                        <div class="timeline-item relative">
                             <div class="absolute -left-11 mt-1.5 w-6 h-6 rounded-full bg-amber-500 border-4 border-gray-900"></div>
                             <h4 class="font-bold text-white">Mars 2023</h4>
                             <p class="text-sm text-gray-300">Lancement des travaux SANS transmettre les infos amiante.</p>
                             <p class="text-xs text-amber-500 font-bold uppercase mt-1">Mise en Danger</p>
                         </div>
-                        <!-- Event 3 -->
-                        <div class="relative">
+                        <div class="timeline-item relative">
                             <div class="absolute -left-11 mt-1.5 w-6 h-6 rounded-full bg-blue-500 border-4 border-gray-900"></div>
                             <h4 class="font-bold text-white">Avril/Juillet 2023</h4>
                             <p class="text-sm text-gray-300">La CIREST découvre les faits et stoppe le chantier.</p>
@@ -222,26 +321,26 @@
 
         <!-- CONCLUSION SECTION -->
         <section class="mt-12">
-            <div class="bg-gray-800 rounded-2xl shadow-2xl p-8 md:p-12 text-center text-white border-4 border-cyan-500/50">
+            <div class="bg-gray-800 rounded-2xl shadow-2xl p-8 md:p-12 text-center text-white border-4 border-cyan-500/50 animate-scaleIn delay-300">
                 <h2 class="text-3xl md:text-4xl font-bold mb-6 text-cyan-400">Le Bilan est Sans Appel</h2>
                 <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700">
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 animate-fadeInUp delay-500">
                         <div class="text-4xl mb-2 text-cyan-500">💧</div>
                         <h3 class="font-bold text-xl mb-2">Technique</h3>
                         <p class="text-gray-400 text-sm">Chantiers de surface lancés sans rénovation du sous-sol.</p>
                     </div>
-                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700">
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 animate-fadeInUp delay-700">
                         <div class="text-4xl mb-2 text-amber-500">☢️</div>
                         <h3 class="font-bold text-xl mb-2">Sanitaire</h3>
                         <p class="text-gray-400 text-sm">Gestion légère et dangereuse des risques amiante.</p>
                     </div>
-                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700">
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 animate-fadeInUp delay-900">
                         <div class="text-4xl mb-2 text-white">🤝</div>
                         <h3 class="font-bold text-xl mb-2">Politique</h3>
                         <p class="text-gray-400 text-sm">Conflit d'ego ("Chaise Vide") qui bloque les financements.</p>
                     </div>
                 </div>
-                <p class="text-lg md:text-xl font-light text-gray-300">
+                <p class="text-lg md:text-xl font-light text-gray-300 animate-fadeIn delay-1200">
                     Joé Bédier privilégie le "visible" (les routes) au "vital" (l'eau).<br>
                     <strong class="text-cyan-400">Ce n'est pas une fatalité climatique, c'est un échec politique.</strong>
                 </p>
@@ -250,63 +349,68 @@
 
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-center py-6">
+    <footer class="bg-gray-800 text-center py-6 animate-fadeIn">
         <p class="text-gray-400 text-sm">
             Source : Dossier d'analyse basé sur les courriers officiels (Mairie, CIREST, Préfecture) 2023-2024.
         </p>
     </footer>
 
-    <!-- JavaScript for Charts -->
     <script>
-        // --- UTILITY: Label Wrapping Logic (>16 chars) ---
-        function wrapLabel(label) {
-            if (label.length > 16) {
-                const words = label.split(' ');
-                const lines = [];
-                let currentLine = words[0];
+        // Counter Animation
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
 
-                for (let i = 1; i < words.length; i++) {
-                    if ((currentLine + " " + words[i]).length < 16) {
-                        currentLine += " " + words[i];
-                    } else {
-                        lines.push(currentLine);
-                        currentLine = words[i];
-                    }
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
                 }
-                lines.push(currentLine);
-                return lines;
-            }
-            return label;
+            }, 16);
         }
 
-        // --- UTILITY: Common Tooltip Config ---
-        const commonTooltip = {
-            callbacks: {
-                title: function(tooltipItems) {
-                    const item = tooltipItems[0];
-                    let label = item.chart.data.labels[item.dataIndex];
-                    if (Array.isArray(label)) {
-                        return label.join(' ');
-                    } else {
-                        return label;
-                    }
-                }
-            }
-        };
+        // Timeline Animation
+        function animateTimeline() {
+            const items = document.querySelectorAll('.timeline-item');
+            items.forEach((item, index) => {
+                setTimeout(() => {
+                    item.classList.add('active');
+                }, index * 400 + 1000);
+            });
+        }
 
-        // --- CHART 1: LEAK (Doughnut) ---
-        const ctxLeak = document.getElementById('leakChart').getContext('2d');
-        new Chart(ctxLeak, {
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate counters
+            setTimeout(() => {
+                document.querySelectorAll('.counter').forEach(animateCounter);
+            }, 1500);
+
+            // Animate timeline
+            animateTimeline();
+        });
+
+        // Chart animations with delays
+        function createChartWithDelay(chartId, config, delay) {
+            setTimeout(() => {
+                const ctx = document.getElementById(chartId).getContext('2d');
+                new Chart(ctx, config);
+            }, delay);
+        }
+
+        // CHART 1: LEAK (Doughnut)
+        createChartWithDelay('leakChart', {
             type: 'doughnut',
             data: {
                 labels: ['Eau Consommée (Rendement)', 'Eau Perdue (Fuites)'],
                 datasets: [{
                     data: [58, 42],
-                    backgroundColor: [
-                        '#06B6D4', // Cyan-500 (Consumed - Success/Water)
-                        '#F59E0B'  // Amber-500 (Lost - Crisis/Warning)
-                    ],
+                    backgroundColor: ['#06B6D4', '#F59E0B'],
                     borderWidth: 0,
                     hoverOffset: 4
                 }]
@@ -314,72 +418,71 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: {
+                    animateRotate: true,
+                    animateScale: true,
+                    duration: 2000
+                },
                 plugins: {
                     legend: {
                         position: 'bottom',
                         labels: { 
                             font: { family: "'Roboto', sans-serif" },
-                            color: '#E5E7EB' // Light text for legend
+                            color: '#E5E7EB'
                         }
-                    },
-                    tooltip: commonTooltip
+                    }
                 }
             }
-        });
+        }, 800);
 
-        // --- CHART 2: TREND (Bar) ---
-        const trendLabels = ['Rendement 2020', 'Rendement 2022', 'Objectif Légal (Grenelle)'].map(wrapLabel);
-        const ctxTrend = document.getElementById('trendChart').getContext('2d');
-        new Chart(ctxTrend, {
+        // CHART 2: TREND (Bar)
+        createChartWithDelay('trendChart', {
             type: 'bar',
             data: {
-                labels: trendLabels,
+                labels: ['Rendement 2020', 'Rendement 2022', 'Objectif Légal (Grenelle)'],
                 datasets: [{
                     label: 'Pourcentage (%)',
                     data: [62.5, 58, 74],
-                    backgroundColor: [
-                        '#94A3B8', // Slate-400 (Historical)
-                        '#F59E0B', // Amber-500 (Current Crisis)
-                        '#3B82F6'  // Blue-500 (The Goal - adjusted for contrast)
-                    ],
+                    backgroundColor: ['#94A3B8', '#F59E0B', '#3B82F6'],
                     borderRadius: 4
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: {
+                    duration: 2000,
+                    easing: 'easeOutQuart'
+                },
                 scales: {
                     y: {
                         beginAtZero: true,
                         max: 100,
-                        grid: { color: '#374151' }, // Darker grid lines
-                        ticks: { color: '#E5E7EB' } // Light ticks
+                        grid: { color: '#374151' },
+                        ticks: { color: '#E5E7EB' }
                     },
                     x: {
                         grid: { display: false },
-                        ticks: { color: '#E5E7EB' } // Light ticks
+                        ticks: { color: '#E5E7EB' }
                     }
                 },
                 plugins: {
-                    legend: { display: false },
-                    tooltip: commonTooltip
+                    legend: { display: false }
                 }
             }
-        });
+        }, 1200);
 
-        // --- CHART 3: RADAR (Priorities) ---
-        const radarLabels = ['Esthétique Voirie', 'Guerre Politique', 'Sécurité Sanitaire', 'Efficacité Réseau'].map(wrapLabel);
-        const ctxRadar = document.getElementById('radarChart').getContext('2d');
-        new Chart(ctxRadar, {
+        // CHART 3: RADAR (Priorities)
+        createChartWithDelay('radarChart', {
             type: 'radar',
             data: {
-                labels: radarLabels,
+                labels: ['Esthétique Voirie', 'Guerre Politique', 'Sécurité Sanitaire', 'Efficacité Réseau'],
                 datasets: [{
                     label: 'Priorités de la Mairie',
                     data: [90, 85, 20, 30],
                     fill: true,
-                    backgroundColor: 'rgba(245, 158, 11, 0.2)', // Amber transparent
-                    borderColor: 'rgb(59, 130, 246)', // Blue-500 (adjusted for visibility)
+                    backgroundColor: 'rgba(245, 158, 11, 0.2)',
+                    borderColor: 'rgb(59, 130, 246)',
                     pointBackgroundColor: 'rgb(59, 130, 246)',
                     pointBorderColor: '#fff',
                     pointHoverBackgroundColor: '#fff',
@@ -389,33 +492,35 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: {
+                    duration: 2000,
+                    easing: 'easeOutQuart'
+                },
                 scales: {
                     r: {
-                        angleLines: { color: '#374151' }, // Darker angle lines
-                        grid: { color: '#374151' }, // Darker grid lines
+                        angleLines: { color: '#374151' },
+                        grid: { color: '#374151' },
                         pointLabels: {
                             font: {
                                 size: 12,
                                 family: "'Roboto', sans-serif",
                                 weight: 'bold'
                             },
-                            color: '#E5E7EB' // Light text for labels
+                            color: '#E5E7EB'
                         },
                         ticks: {
-                            color: '#E5E7EB', // Light text for ticks
-                            backdropColor: '#1F2937' // Match card background color
+                            color: '#E5E7EB',
+                            backdropColor: '#1F2937'
                         },
                         suggestedMin: 0,
                         suggestedMax: 100
                     }
                 },
                 plugins: {
-                    legend: { display: false },
-                    tooltip: commonTooltip
+                    legend: { display: false }
                 }
             }
-        });
-
+        }, 1600);
     </script>
 </body>
 </html>
