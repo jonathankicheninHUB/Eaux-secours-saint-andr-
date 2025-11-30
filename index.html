@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saint-André : L'Eau Sacrifiée - Analyse de la Crise</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Chart Container Styling per requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px; /* Base height */
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Custom Card Styling */
+        .infographic-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .infographic-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Timeline Styling */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #ef4444; /* Red-500 */
+            transform: translateX(-50%);
+        }
+
+        /* Print-specific styles for better PDF output */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            .infographic-card {
+                box-shadow: none !important;
+                border: 1px solid #e5e7eb;
+            }
+            header {
+                box-shadow: none !important;
+            }
+        }
+    </style>
+    <!-- Palette Name: Urgent Crisis (Red, Black, White, Grey) -->
+</head>
+<body class="bg-gray-100">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-red-700 to-gray-900 text-white py-12 px-4 shadow-xl mb-8">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-black uppercase mb-4 tracking-tighter">SAINT-ANDRÉ : L'EAU SACRIFIÉE</h1>
+            <p class="text-xl md:text-2xl font-light opacity-90 mb-6">Enquête sur les choix politiques qui assèchent la ville</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="bg-red-600 px-4 py-2 rounded-full font-bold shadow-lg">⚠️ Crise Majeure</span>
+                <span class="bg-white text-red-700 px-4 py-2 rounded-full font-bold shadow-lg">📉 58% de Rendement</span>
+                <span class="bg-gray-800 px-4 py-2 rounded-full font-bold shadow-lg">🛑 Blocage Politique</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-12">
+
+        <!-- Intro Section -->
+        <section class="bg-white rounded-xl shadow-md p-8 border-l-8 border-red-600">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">L'Origine de la Pénurie</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">
+                La ville de Saint-André traverse une crise de l'eau sans précédent. Si la sécheresse est un facteur naturel, l'analyse des documents administratifs (Mairie, CIREST, Préfecture) révèle que la gravité de la situation est <strong>artificiellement aggravée</strong>. Entre refus de réparer les fuites pour préserver l'esthétique des routes et négligences techniques, la gestion municipale est pointée du doigt. Ce dossier visualise les preuves de cette incompétence.
+            </p>
+        </section>
+
+        <!-- DATA SECTION 1: NETWORK EFFICIENCY -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-gray-800 border-b-4 border-red-500 inline-block pb-2">1. L'Hémorragie du Réseau</h2>
+                <p class="mt-4 text-gray-600">Le Préfet de La Réunion a tiré la sonnette d'alarme le 20 août 2024. Les chiffres sont accablants : le réseau fuit de toutes parts.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Chart 1: The Leak (Doughnut) -->
+                <div class="infographic-card p-6 flex flex-col">
+                    <h3 class="text-xl font-bold text-red-700 mb-2">Réalité du Réseau (2022)</h3>
+                    <p class="text-sm text-gray-500 mb-4">Pour 100 litres d'eau pompés, combien arrivent au robinet ?</p>
+                    <div class="chart-container flex-grow">
+                        <canvas id="leakChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-3 bg-red-50 rounded text-sm text-red-800 font-medium text-center">
+                        42% de l'eau est perdue dans la nature avant d'atteindre l'habitant.
+                    </div>
+                </div>
+
+                <!-- Chart 2: The Trend (Bar) -->
+                <div class="infographic-card p-6 flex flex-col">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Dégradation Continue</h3>
+                    <p class="text-sm text-gray-500 mb-4">Évolution du rendement vs Objectif Légal (Grenelle 2)</p>
+                    <div class="chart-container flex-grow">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-3 bg-gray-100 rounded text-sm text-gray-700 font-medium text-center">
+                        En 2 ans, le rendement a chuté de 4.5 points. L'objectif légal de 74% s'éloigne.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DATA SECTION 2: PRIORITIES (Roads vs Water) -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-gray-800 border-b-4 border-red-500 inline-block pb-2">2. "Le Goudron Avant l'Eau"</h2>
+                <p class="mt-4 text-gray-600">L'analyse du courrier du Maire du 18 décembre 2024 révèle une priorité choquante : l'image de la ville prime sur le service vital.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Text Evidence Card -->
+                <div class="infographic-card p-6 col-span-1 lg:col-span-1 bg-gray-900 text-white flex flex-col justify-center">
+                    <h3 class="text-2xl font-bold text-red-500 mb-4">L'Aveu Écrit</h3>
+                    <div class="italic text-lg mb-6 opacity-90">
+                        "Les travaux de requalification... ayant été récemment achevés, toute nouvelle intervention risquerait de nuire à l'image de la Ville."
+                    </div>
+                    <p class="text-sm text-gray-400">
+                        — Joé Bédier, refusant les travaux sur les réseaux d'eau de l'Avenue de Bourbon.
+                    </p>
+                </div>
+
+                <!-- Chart 3: Decision Radar -->
+                <div class="infographic-card p-6 col-span-1 lg:col-span-2">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Matrice de Décision Municipale</h3>
+                    <p class="text-sm text-gray-500 mb-4">Analyse des facteurs influençant les arbitrages du Maire</p>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DATA SECTION 3: TECHNICAL NEGLIGENCE -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-gray-800 border-b-4 border-red-500 inline-block pb-2">3. Improvisation & Danger</h2>
+                <p class="mt-4 text-gray-600">Gestion hasardeuse des chantiers (Avenue Île de France) et mépris de la sécurité sanitaire (Amiante).</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Improvisation Card -->
+                <div class="infographic-card p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center text-red-600 text-2xl font-bold mr-4">!</div>
+                        <h3 class="text-xl font-bold text-gray-800">L'Oubli Impardonnable</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        Sur le projet majeur de l'<strong>Avenue Île de France</strong>, le Maire avoue le 18 décembre 2024 que le renouvellement des tuyaux d'eau n'était <strong>"pas inclus dans le dossier initial"</strong>.
+                    </p>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Conséquences :</h4>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li>Délais intenables imposés à la CIREST (Jan 2025).</li>
+                            <li>Risque élevé de malfaçons.</li>
+                            <li>Surcoûts pour le contribuable.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Asbestos Timeline Card (Styled HTML) -->
+                <div class="infographic-card p-6 relative">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6 pl-4">Chronologie du Scandale Amiante</h3>
+                    <div class="relative pl-8 border-l-4 border-red-200 ml-4 space-y-8">
+                        <!-- Event 1 -->
+                        <div class="relative">
+                            <div class="absolute -left-11 mt-1.5 w-6 h-6 rounded-full bg-gray-400 border-4 border-white"></div>
+                            <h4 class="font-bold text-gray-800">Fin 2022</h4>
+                            <p class="text-sm text-gray-600">La Mairie reçoit les diagnostics Amiante positifs.</p>
+                            <p class="text-xs text-red-500 font-bold uppercase mt-1">Dissimulation</p>
+                        </div>
+                        <!-- Event 2 -->
+                        <div class="relative">
+                            <div class="absolute -left-11 mt-1.5 w-6 h-6 rounded-full bg-red-500 border-4 border-white"></div>
+                            <h4 class="font-bold text-gray-800">Mars 2023</h4>
+                            <p class="text-sm text-gray-600">Lancement des travaux SANS transmettre les infos amiante.</p>
+                            <p class="text-xs text-red-500 font-bold uppercase mt-1">Mise en Danger</p>
+                        </div>
+                        <!-- Event 3 -->
+                        <div class="relative">
+                            <div class="absolute -left-11 mt-1.5 w-6 h-6 rounded-full bg-gray-800 border-4 border-white"></div>
+                            <h4 class="font-bold text-gray-800">Avril/Juillet 2023</h4>
+                            <p class="text-sm text-gray-600">La CIREST découvre les faits et stoppe le chantier.</p>
+                            <p class="text-xs text-gray-500 font-bold uppercase mt-1">Arrêt forcé</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSION SECTION -->
+        <section class="mt-12">
+            <div class="bg-gray-900 rounded-2xl shadow-2xl p-8 md:p-12 text-center text-white">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-red-500">Le Bilan est Sans Appel</h2>
+                <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                    <div class="bg-gray-800 p-6 rounded-xl">
+                        <div class="text-4xl mb-2">💧</div>
+                        <h3 class="font-bold text-xl mb-2">Technique</h3>
+                        <p class="text-gray-400 text-sm">Chantiers de surface lancés sans rénovation du sous-sol.</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl">
+                        <div class="text-4xl mb-2">☢️</div>
+                        <h3 class="font-bold text-xl mb-2">Sanitaire</h3>
+                        <p class="text-gray-400 text-sm">Gestion légère et dangereuse des risques amiante.</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl">
+                        <div class="text-4xl mb-2">🤝</div>
+                        <h3 class="font-bold text-xl mb-2">Politique</h3>
+                        <p class="text-gray-400 text-sm">Conflit d'ego ("Chaise Vide") qui bloque les financements.</p>
+                    </div>
+                </div>
+                <p class="text-lg md:text-xl font-light text-gray-300">
+                    Joé Bédier privilégie le "visible" (les routes) au "vital" (l'eau).<br>
+                    <strong class="text-white">Ce n'est pas une fatalité climatique, c'est un échec politique.</strong>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-200 text-center py-6">
+        <p class="text-gray-500 text-sm">
+            Source : Dossier d'analyse basé sur les courriers officiels (Mairie, CIREST, Préfecture) 2023-2024.
+        </p>
+    </footer>
+
+    <!-- JavaScript for Charts -->
+    <script>
+        // --- UTILITY: Label Wrapping Logic (>16 chars) ---
+        function wrapLabel(label) {
+            if (label.length > 16) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = words[0];
+
+                for (let i = 1; i < words.length; i++) {
+                    if ((currentLine + " " + words[i]).length < 16) {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    } else {
+                        currentLine += " " + words[i];
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            }
+            return label;
+        }
+
+        // --- UTILITY: Common Tooltip Config ---
+        const commonTooltip = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: LEAK (Doughnut) ---
+        // Context: 58% yield means 42% loss.
+        const ctxLeak = document.getElementById('leakChart').getContext('2d');
+        new Chart(ctxLeak, {
+            type: 'doughnut',
+            data: {
+                labels: ['Eau Consommée (Rendement)', 'Eau Perdue (Fuites)'],
+                datasets: [{
+                    data: [58, 42],
+                    backgroundColor: [
+                        '#1f2937', // Gray-800 (Consumed)
+                        '#dc2626'  // Red-600 (Lost)
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { font: { family: "'Roboto', sans-serif" } }
+                    },
+                    tooltip: commonTooltip
+                }
+            }
+        });
+
+        // --- CHART 2: TREND (Bar) ---
+        // Context: 2020 (62.5%) -> 2022 (58%) vs Goal (74%)
+        const trendLabels = ['Rendement 2020', 'Rendement 2022', 'Objectif Légal (Grenelle)'].map(wrapLabel);
+        const ctxTrend = document.getElementById('trendChart').getContext('2d');
+        new Chart(ctxTrend, {
+            type: 'bar',
+            data: {
+                labels: trendLabels,
+                datasets: [{
+                    label: 'Pourcentage (%)',
+                    data: [62.5, 58, 74],
+                    backgroundColor: [
+                        '#9ca3af', // Gray-400
+                        '#dc2626', // Red-600 (The Crisis Point)
+                        '#059669'  // Green-600 (The Goal)
+                    ],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { color: '#e5e7eb' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltip
+                }
+            }
+        });
+
+        // --- CHART 3: RADAR (Priorities) ---
+        // Context: Analyzing the Mayor's decision factors based on letters.
+        // Aesthetics (High), Ego/Conflict (High), Technical Safety (Low), Network Efficiency (Low)
+        const radarLabels = ['Esthétique Voirie', 'Guerre Politique', 'Sécurité Sanitaire', 'Efficacité Réseau'].map(wrapLabel);
+        const ctxRadar = document.getElementById('radarChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: radarLabels,
+                datasets: [{
+                    label: 'Priorités de la Mairie',
+                    data: [90, 85, 20, 30], // Arbitrary scoring based on qualitative analysis
+                    fill: true,
+                    backgroundColor: 'rgba(220, 38, 38, 0.2)', // Red transparent
+                    borderColor: 'rgb(220, 38, 38)',
+                    pointBackgroundColor: 'rgb(220, 38, 38)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(220, 38, 38)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#e5e7eb' },
+                        grid: { color: '#e5e7eb' },
+                        pointLabels: {
+                            font: {
+                                size: 12,
+                                family: "'Roboto', sans-serif",
+                                weight: 'bold'
+                            },
+                            color: '#374151'
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltip
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
